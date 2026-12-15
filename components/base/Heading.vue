@@ -1,7 +1,7 @@
 <script setup>
     /** Props definition */
 
-	const props = defineProps({
+	defineProps({
 		/** Which heading is rendered? h1, h2, h3, etc... */
         headingLevel: {
             type: [Number, String],
@@ -14,36 +14,14 @@
             default: '',
             required: false,
         },
-
-        theme: {
-            type: String,
-            default: 'light',
-            validator: (propValue) => ['light', 'dark'].includes(propValue),
-        },
-
-        class: {
-            type: String,
-            default: '',
-        }
 	});
-
-    const headingClass = computed(() => {
-        const color = {
-            'light': 'text-white',
-            'dark': 'text-black'
-        };
-
-		return `${color[props.theme]} ${props.class}`;
-	});
-
 </script>
 
 <template>
     <component
 		:is="`h${headingLevel}`"
-		:id="id"
-		class="uppercase font-extrabold font-['Oswald']"
-        :class="headingClass"
+		:id="id || undefined"
+		class="text-5xl font-bold md:text-6xl"
 	>
         <!-- @slot The main content slot -->
         <slot />

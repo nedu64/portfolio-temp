@@ -12,7 +12,7 @@
 
     .prose td,
     .prose th {
-        @apply !p-2 !whitespace-nowrap !font-bold !font-['Oswald']
+        @apply !p-2 !whitespace-nowrap !font-bold
     }
 
 </style>

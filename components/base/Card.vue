@@ -1,13 +1,13 @@
 <script setup>
 
-   const props = defineProps({
+   defineProps({
 		heading: {
 			type: String,
 			default: '',
 		},
         image: {
             type: String,
-            defaults: '/img/profile_img.webp'
+            default: ''
         },
 		copy: {
 			type: String,
@@ -26,17 +26,12 @@
 </script>
 
 <template>
-    <article class="h-full group relative transition duration-800 ease-in-out border border-gray-200 hover:border-dashed hover:border-primary-light/50 hover:shadow-lg py-6 md:py-10 rounded-lg flex flex-col justify-between gap-4 md:gap-6">
-        <div class="flex flex-col gap-4 md:gap-6">
-            <BaseHeading heading-level="4" id="projects" theme="dark" class="px-3 md:px-8">{{ heading }}</BaseHeading>
-            <div class="flex flex-col gap-4 md:gap-6">
-                <img :src="image" class="h-32 md:h-72 w-full object-cover" />
-                <p class="px-3 md:px-8">{{ copy }}</p>
-            </div>
+    <a :href="link" class="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-signal">
+        <img v-if="image" :src="image" alt="" class="h-40 w-full object-cover md:h-64" />
+        <div class="flex grow flex-col p-6">
+            <h2 class="break-words text-xl font-bold">{{ heading }}</h2>
+            <p class="mt-3 grow text-sm leading-relaxed text-muted-foreground">{{ copy }}</p>
+            <BaseTags :tags="tags" class="mt-6" />
         </div>
-        <div v-if="tags.length" class="px-3 md:px-8 flex flex-wrap gap-2">
-            <span v-for="(tag, index) in tags" :key="index" class="border border-black group-hover:border-dashed px-3 py-1 rounded-full text-xs font-['Oswald'] font-black uppercase">{{ tag }}</span>
-        </div>
-        <a :href="link" class="opacity-0 absolute inset-0"></a>
-    </article>
+    </a>
 </template>

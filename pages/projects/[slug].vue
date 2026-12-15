@@ -11,17 +11,14 @@
     
 </script>
 <template>
-    <div class="px-6 lg:px-0">
-        <article class="w-full md:mx-auto md:max-w-[900px] xl:px-10 mx-auto py-10 lg:px-0 lg:py-24 flex flex-col gap-8 lg:gap-10">
-            <img :src="data.meta.image" class="object-contain h-full w-full rounded-lg" />
-            <div class="flex flex-col gap-2">
-                <BaseHeading heading-level="2" id="projects" theme="dark">{{ heading}}</BaseHeading>
-                <div v-if="data.tags.length" class="flex flex-wrap gap-2">
-                    <span v-for="(tag, index) in data.tags" :key="index" class="border border-black group-hover:border-dashed px-3 py-1 rounded-full text-xs font-['Oswald'] font-black uppercase">{{ tag }}</span>
-                </div>
-            </div>
-            <hr class="w-full h-[1px] border-t-[1px] border-dashed border-grey-200" />
-            <ContentRenderer v-if="data" :value="data" class="prose max-w-none lg:text-lg" />
-        </article>
-    </div>
+    <article class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-6 pb-28 pt-28 md:px-10 lg:gap-10 lg:pt-36">
+        <a href="/projects" class="text-sm text-muted-foreground transition-colors hover:text-foreground">← All projects</a>
+        <img :src="data.meta.image" alt="" class="w-full rounded-2xl object-contain" />
+        <div class="flex flex-col gap-5">
+            <h1 class="text-3xl font-bold md:text-5xl">{{ heading }}</h1>
+            <BaseTags :tags="data.tags" />
+        </div>
+        <hr class="border-border" />
+        <ContentRenderer v-if="data" :value="data" class="prose prose-invert max-w-none lg:text-lg" />
+    </article>
 </template>
