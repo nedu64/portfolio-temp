@@ -54,6 +54,7 @@ skills:
   - "Data Science & Machine Learning"
   - "Generative AI & LLMs"
   - "Neural Networks"
+  - "PyTorch"
   - "Customer Analytics"
   - "Web Scraping & Data Pipelines"
   - "Python & Jupyter"
