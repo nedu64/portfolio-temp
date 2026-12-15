@@ -48,7 +48,7 @@ githubProjects:
     link: "https://github.com/BaksBen/Google-maps-data-scraper"
   - name: "Rag Chatbot"
     language: "Python"
-    description: "A RAG chatbot challenge. The challenge was to build a solution that simulates an AI flow (optionally agent-based) and augmented retrieval (RAG): from data ingestion to contextualized querying. I had to show ingestion pipeline, semantic indexing, augmented retrieval (RAG), agents or smart flows, optionally allowing queries to be made and displaying the generated response, along with the sources used or intermediate reasoning and finally history recording queries and results, so the system's performance can be evaluated or errors analyzed."
+    description: "A RAG chatbot covering the full flow from data ingestion and semantic indexing to retrieval-augmented answers with cited sources. It also uses agent-based reasoning and keeps a query history for evaluation."
     link: "https://github.com/baksben/Rag-Chatbot-mini"
 skills:
   - "Data Science & Machine Learning"
