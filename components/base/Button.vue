@@ -30,11 +30,11 @@
 
     const btnClass = computed(() => {
         const style = {
-            'primary': 'bg-primary text-white hover:shadow-xl',
-            'secondary': 'bg-white border-2 border-primary text-primary hover:text-white hover:bg-primary',
+            'primary': 'bg-primary text-primary-foreground hover:opacity-85',
+            'secondary': 'border border-border text-foreground hover:bg-primary hover:text-primary-foreground',
         }
 
-        return `uppercase rounded-full transition-transform duration-300 disabled:opacity-70 !no-underline font-["Oswald"] font-bold px-8 py-3 mr-4 ${style[props.style]}`;
+        return `inline-block rounded-full px-6 py-3 text-sm font-semibold !no-underline transition disabled:opacity-70 ${style[props.style]}`;
     })
 </script>
 <template>

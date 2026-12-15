@@ -3,65 +3,31 @@
 @tailwind utilities;
 
 html {
-    scroll-behavior: smooth;
+	color-scheme: dark;
+	scroll-behavior: smooth;
+	@apply bg-background;
 }
 
 body {
-    font-family: sans-serif;
+	@apply bg-background font-sans text-foreground;
+}
 
-	&.nav-open {
-		@apply overflow-hidden;
+.caret {
+	animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+	50% {
+		opacity: 0;
 	}
 }
-h1,h2,h3,h4,h5,h5 {
-	@apply font-['Oswald'] font-bold uppercase;
-}
-h1 {
-	@apply !text-3xl lg:!text-4xl;
-}
-h2 {
-	@apply !text-2xl lg:!text-3xl;
-}
-h3 {
-	@apply !text-xl lg:!text-2xl;
-}
-h4 {
-	@apply !text-lg lg:!text-xl;
-}
-h5 {
-	@apply !text-base lg:!text-lg;
-}
-h6 {
-	@apply !text-[17px];
-}
 
-.page-content-layout {
-    display: grid;
-	grid-template-columns: repeat(12, 1fr);
-	grid-template-areas:
-        "header header header header header header header header header header header header"
-		"content content content content content content content content content content content content"
-		"footer footer footer footer footer footer footer footer footer footer footer footer";
-
-	.page-layout__header {
-		grid-area: header;
-
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
 	}
 
-	.page-layout__content {
-		grid-area: content;
-
-	}
-
-	.page-layout__footer {
-		grid-area: footer;
-	}
-
-    @media screen and (min-width: 1024px) {
-		grid-template-columns: repeat(14, 1fr);
-		grid-template-areas:
-            "header header header header header header header header header header header header header header"
-		    "footer content content content content content content content content content content content content content"
-		    "footer content content content content content content content content content content content content content";
+	.caret {
+		animation: none;
 	}
 }

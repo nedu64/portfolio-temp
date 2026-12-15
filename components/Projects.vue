@@ -1,32 +1,35 @@
 <script setup>
-    const props = defineProps({
-        projectCount: {
-            type: Number,
-            default: 4
-        }    
+    defineProps({
+        projects: {
+            type: Array,
+            default: () => [],
+        },
     });
-
-    const { data: projects } = await useAsyncData(() => queryCollection('projects').limit(props.projectCount).all())
 </script>
 
 <template>
-    <section class="text-black px-4 md:px-6 lg:px-0">
-        <article class="md:max-w-[900px] xl:max-w-[1300px] mx-auto lg:px-0 xl:px-10 flex flex-col gap-10">
-            <BaseHeading heading-level="2" id="projects" theme="dark">Projects</BaseHeading>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
-                <BaseCard 
-                    v-for="project in projects" 
-                    :key="project.id"
-                    :heading="project.title"
-                    :image="project.meta.image"
-                    :copy="project.description"
-                    :link="project.path"
-                    :tags="project.meta.tags"
-                />
+    <section id="projects" class="border-t border-border bg-card/40">
+        <div class="mx-auto max-w-7xl px-6 py-28 md:px-10">
+            <BaseHeading>Projects</BaseHeading>
+            <p class="mt-4 max-w-2xl text-muted-foreground">A selection from my GitHub.</p>
+            <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <a
+                    v-for="project in projects"
+                    :key="project.link"
+                    :href="project.link"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-signal"
+                >
+                    <span class="text-xs uppercase tracking-widest text-signal">{{ project.language }}</span>
+                    <h3 class="mt-3 break-words text-xl font-bold">{{ project.name }}</h3>
+                    <p class="mt-3 grow text-sm leading-relaxed text-muted-foreground">{{ project.description }}</p>
+                    <span class="mt-6 text-sm font-medium">View on GitHub →</span>
+                </a>
             </div>
-            <div class="flex justify-center">
-                <BaseButton link="/projects" :style="'primary'" text="View All Projects" />
+            <div class="mt-12 flex justify-center">
+                <BaseButton link="/projects" text="Read project write-ups" />
             </div>
-        </article>
+        </div>
     </section>
 </template>

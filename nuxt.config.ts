@@ -17,6 +17,11 @@ export default defineNuxtConfig({
     viewer: true,
     // and more...
   },
+  fonts: {
+    families: [
+      { name: 'Rubik', weights: [400, 500, 600, 700, 800] }
+    ]
+  },
   studio: {
     route: '/admin',
     dev: false,

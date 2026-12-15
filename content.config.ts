@@ -8,10 +8,22 @@ export default defineContentConfig({
       source: 'index.md',
       schema: z.object({
         heading: z.string(),
-        resumeLink: z.string(),
         image: z.string(),
+        roles: z.array(z.string()),
+        highlights: z.array(z.string()),
+        resumeLink: z.string(),
         resumeLinkText: z.string(),
-        projectCount: z.number(),
+        focus: z.array(z.object({
+          title: z.string(),
+          description: z.string(),
+        })),
+        githubProjects: z.array(z.object({
+          name: z.string(),
+          language: z.string(),
+          description: z.string(),
+          link: z.string(),
+        })),
+        skills: z.array(z.string()),
       })
     }),
     projects: defineCollection({
@@ -29,14 +41,7 @@ export default defineContentConfig({
       schema: z.object({
         title: z.string(),
         company: z.string(),
-        start_date: z.string(),
-        end_date: z.string(),
-        duration: z.string(),
-        employment_type: z.string(),
-        work_mode: z.string(),
-        location: z.string(),
-        logo: z.string(),
-        skills: z.array(z.string())
+        period: z.string(),
       })
     }),
   }

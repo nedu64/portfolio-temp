@@ -1,7 +1,7 @@
 <template>
-  <div class="relative page-content-layout">
+  <div class="min-h-screen bg-background font-sans text-foreground">
     <Header />
-    <main class="page-layout__content">
+    <main>
       <NuxtPage />
     </main>
     <Footer />
